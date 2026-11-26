@@ -36,7 +36,7 @@ async function carregarJogos() {
         mensagemVazia.hidden = true
         //Renderizar
         jogos.forEach(jogo => {
-            criarCard(jogo.titulo, jogo.plataforma, jogo.desenvolvedora, jogo.imagem_url, jogo.preco)
+            criarCard(jogo.titulo, jogo.plataforma, jogo.desenvolvedora, jogo.imagem_url, jogo.preco, jogo.id)
         })
     } catch (erro) {
         console.error("Erro ao carregar jogos:", erro)
@@ -145,8 +145,8 @@ function criarCard(titulo, plataforma, desenvolvedora, imagem, preco){
     const info = document.createElement("div")
     info.classList.add("info-jogo")
 
-    const titulo = document.createElement("h3")
-    titulo.textContent = titulo
+    const nome = document.createElement("h3")
+    nome.textContent = titulo
 
     const nomePlataforma = document.createElement("p")
     nomePlataforma.textContent = "plataforma: " + plataforma
@@ -183,7 +183,7 @@ function criarCard(titulo, plataforma, desenvolvedora, imagem, preco){
     btnExcluir.addEventListener("click",()=>deletarJogo(id))   
 
     acoesCard.append(btnEditar, btnExcluir)
-    info.append(titulo, nomePlataforma, nomeDesenvolvedora, valor,acoesCard)
+    info.append(nome, nomePlataforma, nomeDesenvolvedora, valor,acoesCard)
     card.append(capa, info)
     lista.append(card)
 
